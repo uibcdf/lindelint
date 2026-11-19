@@ -1,5 +1,8 @@
 # LinDelInt Developer Guide
 
+[Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
+GitHub issue mappings and recovery status.
+
 Welcome to the **LinDelInt** (Linear Delaunay Interpolator) developer guide. This document serves as the technical reference for the library's architecture and standards.
 
 ## Vision
