@@ -1,0 +1,910 @@
+{
+  "recorded_on": "2026-11-28",
+  "baseline_sha": "459f1986213018d881bd84a5dbd0f9de32c86b1b",
+  "adjacency_source_sha256": "03088dfcb9c86c1bdf5f7a37e0daea4cb65917458f00a5c829d570d37c552093",
+  "python": "3.14.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "cpu_affinity": [
+    5
+  ],
+  "blas_threads_env": "1",
+  "seed": 81722,
+  "field_columns": 24,
+  "coordinate_unit": "nm",
+  "repeats_after_warmup": 9,
+  "tolerance": {
+    "atol": 1e-11,
+    "rtol": 1e-11
+  },
+  "controls": {
+    "tetrahedron": {
+      "original": {
+        "vector_max_abs": 1.1102230246251565e-16,
+        "scalar_max_abs": 8.881784197001252e-16,
+        "empty_query_shape": [
+          0,
+          3
+        ]
+      },
+      "adjacency": {
+        "vector_max_abs": 1.1102230246251565e-16,
+        "scalar_max_abs": 8.881784197001252e-16,
+        "empty_query_shape": [
+          0,
+          3
+        ]
+      },
+      "numpy_batched": {
+        "vector_max_abs": 1.1102230246251565e-16,
+        "scalar_max_abs": 8.881784197001252e-16,
+        "empty_query_shape": [
+          0,
+          3
+        ]
+      },
+      "rust": {
+        "vector_max_abs": 1.1102230246251565e-16,
+        "scalar_max_abs": 8.881784197001252e-16,
+        "empty_query_shape": [
+          0,
+          3
+        ]
+      }
+    },
+    "seeded_cloud": {
+      "adjacency": {
+        "hull_array_max_abs": {
+          "triangle": 0.0,
+          "triangle_outer_normal": 0.0,
+          "b01_tri": 0.0,
+          "b02_tri": 0.0,
+          "inv_X_tri": 0.0,
+          "aux_vertices_last": 0.0,
+          "edge": 0.0,
+          "u_edge": 0.0,
+          "d_edge": 0.0,
+          "outer_parallel_0": 0.0,
+          "outer_parallel_1": 0.0,
+          "vertex": 0.0
+        },
+        "interpolated_max_abs": 0.0
+      },
+      "numpy_batched": {
+        "hull_array_max_abs": {
+          "triangle": 0.0,
+          "triangle_outer_normal": 0.0,
+          "b01_tri": 0.0,
+          "b02_tri": 9.992007221626409e-16,
+          "inv_X_tri": 1.2434497875801753e-14,
+          "aux_vertices_last": 2.0539125955565396e-15,
+          "edge": 0.0,
+          "u_edge": 0.0,
+          "d_edge": 0.0,
+          "outer_parallel_0": 0.0,
+          "outer_parallel_1": 0.0,
+          "vertex": 0.0
+        },
+        "interpolated_max_abs": 1.1102230246251565e-14
+      },
+      "rust": {
+        "hull_array_max_abs": {
+          "triangle": 0.0,
+          "triangle_outer_normal": 0.0,
+          "b01_tri": 0.0,
+          "b02_tri": 0.0,
+          "inv_X_tri": 8.881784197001252e-16,
+          "aux_vertices_last": 0.0,
+          "edge": 0.0,
+          "u_edge": 0.0,
+          "d_edge": 0.0,
+          "outer_parallel_0": 0.0,
+          "outer_parallel_1": 0.0,
+          "vertex": 0.0
+        },
+        "interpolated_max_abs": 1.5543122344752192e-15
+      }
+    }
+  },
+  "cases": {
+    "181L": {
+      "pdb_sha256": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f",
+      "anchors": 162,
+      "destinations": 1127,
+      "outside": 366,
+      "hull_faces": 100,
+      "opposite_indices_match": true,
+      "triangulation_ms": [
+        2.207245,
+        2.086021,
+        2.374891,
+        1.990207,
+        2.035612,
+        2.187454,
+        2.197297,
+        2.021544,
+        2.103676
+      ],
+      "median_triangulation_ms": 2.103676,
+      "parity": {
+        "adjacency": {
+          "hull_array_max_abs": {
+            "triangle": 0.0,
+            "triangle_outer_normal": 0.0,
+            "b01_tri": 0.0,
+            "b02_tri": 0.0,
+            "inv_X_tri": 0.0,
+            "aux_vertices_last": 0.0,
+            "edge": 0.0,
+            "u_edge": 0.0,
+            "d_edge": 0.0,
+            "outer_parallel_0": 0.0,
+            "outer_parallel_1": 0.0,
+            "vertex": 0.0
+          },
+          "interpolated_max_abs": 0.0
+        },
+        "numpy_batched": {
+          "hull_array_max_abs": {
+            "triangle": 0.0,
+            "triangle_outer_normal": 0.0,
+            "b01_tri": 0.0,
+            "b02_tri": 1.0269562977782698e-15,
+            "inv_X_tri": 7.993605777301127e-14,
+            "aux_vertices_last": 3.0531133177191805e-15,
+            "edge": 0.0,
+            "u_edge": 0.0,
+            "d_edge": 0.0,
+            "outer_parallel_0": 0.0,
+            "outer_parallel_1": 0.0,
+            "vertex": 0.0
+          },
+          "interpolated_max_abs": 4.884981308350689e-15
+        },
+        "rust": {
+          "hull_array_max_abs": {
+            "triangle": 0.0,
+            "triangle_outer_normal": 0.0,
+            "b01_tri": 0.0,
+            "b02_tri": 0.0,
+            "inv_X_tri": 1.7763568394002505e-15,
+            "aux_vertices_last": 0.0,
+            "edge": 0.0,
+            "u_edge": 0.0,
+            "d_edge": 0.0,
+            "outer_parallel_0": 0.0,
+            "outer_parallel_1": 0.0,
+            "vertex": 0.0
+          },
+          "interpolated_max_abs": 2.55351295663786e-15
+        }
+      },
+      "raw_timings": {
+        "original": [
+          {
+            "hull_only_ms": 184.273862,
+            "constructor_ms": 185.855252,
+            "first_eval_ms": 21.933178,
+            "constructor_and_eval_ms": 207.78843,
+            "warm_eval_ms": 19.038024
+          },
+          {
+            "hull_only_ms": 186.997694,
+            "constructor_ms": 186.513616,
+            "first_eval_ms": 21.69202,
+            "constructor_and_eval_ms": 208.205636,
+            "warm_eval_ms": 18.826456
+          },
+          {
+            "hull_only_ms": 197.509777,
+            "constructor_ms": 186.786334,
+            "first_eval_ms": 21.604275,
+            "constructor_and_eval_ms": 208.390609,
+            "warm_eval_ms": 19.73345
+          },
+          {
+            "hull_only_ms": 182.042485,
+            "constructor_ms": 183.134805,
+            "first_eval_ms": 21.321039,
+            "constructor_and_eval_ms": 204.455844,
+            "warm_eval_ms": 18.876563
+          },
+          {
+            "hull_only_ms": 192.432801,
+            "constructor_ms": 186.317195,
+            "first_eval_ms": 21.598678,
+            "constructor_and_eval_ms": 207.915873,
+            "warm_eval_ms": 19.246754
+          },
+          {
+            "hull_only_ms": 186.182681,
+            "constructor_ms": 194.289896,
+            "first_eval_ms": 23.277295,
+            "constructor_and_eval_ms": 217.567191,
+            "warm_eval_ms": 20.957292
+          },
+          {
+            "hull_only_ms": 196.14866,
+            "constructor_ms": 196.163242,
+            "first_eval_ms": 22.673522,
+            "constructor_and_eval_ms": 218.836764,
+            "warm_eval_ms": 19.552129
+          },
+          {
+            "hull_only_ms": 190.529516,
+            "constructor_ms": 196.857842,
+            "first_eval_ms": 23.237504,
+            "constructor_and_eval_ms": 220.095346,
+            "warm_eval_ms": 20.931056
+          },
+          {
+            "hull_only_ms": 192.284041,
+            "constructor_ms": 192.676211,
+            "first_eval_ms": 22.726472,
+            "constructor_and_eval_ms": 215.402683,
+            "warm_eval_ms": 19.915716
+          }
+        ],
+        "adjacency": [
+          {
+            "hull_only_ms": 47.400897,
+            "constructor_ms": 48.020995,
+            "first_eval_ms": 22.198282,
+            "constructor_and_eval_ms": 70.219277,
+            "warm_eval_ms": 18.800869
+          },
+          {
+            "hull_only_ms": 45.471141,
+            "constructor_ms": 49.198519,
+            "first_eval_ms": 23.313805,
+            "constructor_and_eval_ms": 72.512324,
+            "warm_eval_ms": 21.896203
+          },
+          {
+            "hull_only_ms": 45.91538,
+            "constructor_ms": 46.993399,
+            "first_eval_ms": 21.674371,
+            "constructor_and_eval_ms": 68.66777,
+            "warm_eval_ms": 18.742445
+          },
+          {
+            "hull_only_ms": 43.874085,
+            "constructor_ms": 46.977432,
+            "first_eval_ms": 21.757045,
+            "constructor_and_eval_ms": 68.734477,
+            "warm_eval_ms": 18.885564
+          },
+          {
+            "hull_only_ms": 45.48167,
+            "constructor_ms": 47.878169,
+            "first_eval_ms": 23.201522,
+            "constructor_and_eval_ms": 71.079691,
+            "warm_eval_ms": 21.532193
+          },
+          {
+            "hull_only_ms": 50.183931,
+            "constructor_ms": 50.64318,
+            "first_eval_ms": 23.020445,
+            "constructor_and_eval_ms": 73.663625,
+            "warm_eval_ms": 20.81344
+          },
+          {
+            "hull_only_ms": 47.714668,
+            "constructor_ms": 49.49238,
+            "first_eval_ms": 23.55708,
+            "constructor_and_eval_ms": 73.04946,
+            "warm_eval_ms": 20.960272
+          },
+          {
+            "hull_only_ms": 49.681709,
+            "constructor_ms": 49.84329,
+            "first_eval_ms": 22.513587,
+            "constructor_and_eval_ms": 72.356877,
+            "warm_eval_ms": 19.521415
+          },
+          {
+            "hull_only_ms": 49.849301,
+            "constructor_ms": 50.593022,
+            "first_eval_ms": 22.596167,
+            "constructor_and_eval_ms": 73.189189,
+            "warm_eval_ms": 19.807911
+          }
+        ],
+        "numpy_batched": [
+          {
+            "hull_only_ms": 1.603644,
+            "constructor_ms": 3.614558,
+            "first_eval_ms": 21.537139,
+            "constructor_and_eval_ms": 25.151697,
+            "warm_eval_ms": 19.358738
+          },
+          {
+            "hull_only_ms": 1.580242,
+            "constructor_ms": 3.64167,
+            "first_eval_ms": 21.500165,
+            "constructor_and_eval_ms": 25.141835,
+            "warm_eval_ms": 20.067369
+          },
+          {
+            "hull_only_ms": 1.609133,
+            "constructor_ms": 3.58761,
+            "first_eval_ms": 21.168843,
+            "constructor_and_eval_ms": 24.756453,
+            "warm_eval_ms": 18.975342
+          },
+          {
+            "hull_only_ms": 1.566809,
+            "constructor_ms": 3.628248,
+            "first_eval_ms": 22.040971,
+            "constructor_and_eval_ms": 25.669219,
+            "warm_eval_ms": 19.541243
+          },
+          {
+            "hull_only_ms": 1.754397,
+            "constructor_ms": 4.161302,
+            "first_eval_ms": 25.010258,
+            "constructor_and_eval_ms": 29.17156,
+            "warm_eval_ms": 22.137444
+          },
+          {
+            "hull_only_ms": 1.591932,
+            "constructor_ms": 3.792812,
+            "first_eval_ms": 22.43235,
+            "constructor_and_eval_ms": 26.225162,
+            "warm_eval_ms": 19.808679
+          },
+          {
+            "hull_only_ms": 1.743362,
+            "constructor_ms": 3.872855,
+            "first_eval_ms": 22.765545,
+            "constructor_and_eval_ms": 26.6384,
+            "warm_eval_ms": 19.591327
+          },
+          {
+            "hull_only_ms": 1.544956,
+            "constructor_ms": 3.570581,
+            "first_eval_ms": 22.195032,
+            "constructor_and_eval_ms": 25.765613,
+            "warm_eval_ms": 19.212132
+          },
+          {
+            "hull_only_ms": 1.632029,
+            "constructor_ms": 3.785219,
+            "first_eval_ms": 22.215926,
+            "constructor_and_eval_ms": 26.001145,
+            "warm_eval_ms": 20.61838
+          }
+        ],
+        "rust": [
+          {
+            "hull_only_ms": 0.603434,
+            "constructor_ms": 2.685173,
+            "first_eval_ms": 21.164781,
+            "constructor_and_eval_ms": 23.849954,
+            "warm_eval_ms": 19.573598
+          },
+          {
+            "hull_only_ms": 0.61859,
+            "constructor_ms": 2.718268,
+            "first_eval_ms": 21.374417,
+            "constructor_and_eval_ms": 24.092685,
+            "warm_eval_ms": 19.53663
+          },
+          {
+            "hull_only_ms": 0.803197,
+            "constructor_ms": 2.953574,
+            "first_eval_ms": 24.045111,
+            "constructor_and_eval_ms": 26.998685,
+            "warm_eval_ms": 20.349802
+          },
+          {
+            "hull_only_ms": 0.65567,
+            "constructor_ms": 2.803669,
+            "first_eval_ms": 21.516299,
+            "constructor_and_eval_ms": 24.319968,
+            "warm_eval_ms": 19.055115
+          },
+          {
+            "hull_only_ms": 0.80925,
+            "constructor_ms": 3.257711,
+            "first_eval_ms": 23.268665,
+            "constructor_and_eval_ms": 26.526376,
+            "warm_eval_ms": 20.009984
+          },
+          {
+            "hull_only_ms": 0.73555,
+            "constructor_ms": 2.906766,
+            "first_eval_ms": 21.865654,
+            "constructor_and_eval_ms": 24.77242,
+            "warm_eval_ms": 19.001554
+          },
+          {
+            "hull_only_ms": 0.707354,
+            "constructor_ms": 2.969319,
+            "first_eval_ms": 22.281795,
+            "constructor_and_eval_ms": 25.251114,
+            "warm_eval_ms": 20.222452
+          },
+          {
+            "hull_only_ms": 0.651755,
+            "constructor_ms": 2.751659,
+            "first_eval_ms": 22.133068,
+            "constructor_and_eval_ms": 24.884727,
+            "warm_eval_ms": 19.744757
+          },
+          {
+            "hull_only_ms": 0.814595,
+            "constructor_ms": 3.016721,
+            "first_eval_ms": 22.855228,
+            "constructor_and_eval_ms": 25.871949,
+            "warm_eval_ms": 20.328281
+          }
+        ]
+      },
+      "medians": {
+        "original": {
+          "hull_only_ms": 190.529516,
+          "constructor_ms": 186.786334,
+          "first_eval_ms": 21.933178,
+          "constructor_and_eval_ms": 208.390609,
+          "warm_eval_ms": 19.552129
+        },
+        "adjacency": {
+          "hull_only_ms": 47.400897,
+          "constructor_ms": 49.198519,
+          "first_eval_ms": 22.596167,
+          "constructor_and_eval_ms": 72.356877,
+          "warm_eval_ms": 19.807911
+        },
+        "numpy_batched": {
+          "hull_only_ms": 1.603644,
+          "constructor_ms": 3.64167,
+          "first_eval_ms": 22.195032,
+          "constructor_and_eval_ms": 25.765613,
+          "warm_eval_ms": 19.591327
+        },
+        "rust": {
+          "hull_only_ms": 0.707354,
+          "constructor_ms": 2.906766,
+          "first_eval_ms": 22.133068,
+          "constructor_and_eval_ms": 24.884727,
+          "warm_eval_ms": 19.744757
+        }
+      }
+    },
+    "1TCD": {
+      "pdb_sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+      "anchors": 497,
+      "destinations": 3321,
+      "outside": 480,
+      "hull_faces": 124,
+      "opposite_indices_match": true,
+      "triangulation_ms": [
+        8.689215,
+        8.910725,
+        8.430507,
+        8.109671,
+        8.237898,
+        8.27163,
+        8.227822,
+        8.136204,
+        8.20655
+      ],
+      "median_triangulation_ms": 8.237898,
+      "parity": {
+        "adjacency": {
+          "hull_array_max_abs": {
+            "triangle": 0.0,
+            "triangle_outer_normal": 0.0,
+            "b01_tri": 0.0,
+            "b02_tri": 0.0,
+            "inv_X_tri": 0.0,
+            "aux_vertices_last": 0.0,
+            "edge": 0.0,
+            "u_edge": 0.0,
+            "d_edge": 0.0,
+            "outer_parallel_0": 0.0,
+            "outer_parallel_1": 0.0,
+            "vertex": 0.0
+          },
+          "interpolated_max_abs": 0.0
+        },
+        "numpy_batched": {
+          "hull_array_max_abs": {
+            "triangle": 0.0,
+            "triangle_outer_normal": 0.0,
+            "b01_tri": 0.0,
+            "b02_tri": 5.273559366969494e-16,
+            "inv_X_tri": 8.526512829121202e-14,
+            "aux_vertices_last": 8.881784197001252e-16,
+            "edge": 0.0,
+            "u_edge": 0.0,
+            "d_edge": 0.0,
+            "outer_parallel_0": 0.0,
+            "outer_parallel_1": 0.0,
+            "vertex": 0.0
+          },
+          "interpolated_max_abs": 3.83026943495679e-15
+        },
+        "rust": {
+          "hull_array_max_abs": {
+            "triangle": 0.0,
+            "triangle_outer_normal": 0.0,
+            "b01_tri": 0.0,
+            "b02_tri": 0.0,
+            "inv_X_tri": 1.4210854715202004e-14,
+            "aux_vertices_last": 0.0,
+            "edge": 0.0,
+            "u_edge": 0.0,
+            "d_edge": 0.0,
+            "outer_parallel_0": 0.0,
+            "outer_parallel_1": 0.0,
+            "vertex": 0.0
+          },
+          "interpolated_max_abs": 3.9968028886505635e-15
+        }
+      },
+      "raw_timings": {
+        "original": [
+          {
+            "hull_only_ms": 274.919026,
+            "constructor_ms": 302.914434,
+            "first_eval_ms": 38.391326,
+            "constructor_and_eval_ms": 341.30576,
+            "warm_eval_ms": 30.381846
+          },
+          {
+            "hull_only_ms": 277.307643,
+            "constructor_ms": 290.009735,
+            "first_eval_ms": 40.554398,
+            "constructor_and_eval_ms": 330.564133,
+            "warm_eval_ms": 28.356929
+          },
+          {
+            "hull_only_ms": 267.663483,
+            "constructor_ms": 274.480206,
+            "first_eval_ms": 36.574142,
+            "constructor_and_eval_ms": 311.054348,
+            "warm_eval_ms": 27.096988
+          },
+          {
+            "hull_only_ms": 266.182583,
+            "constructor_ms": 276.973,
+            "first_eval_ms": 38.186213,
+            "constructor_and_eval_ms": 315.159213,
+            "warm_eval_ms": 27.586382
+          },
+          {
+            "hull_only_ms": 281.831523,
+            "constructor_ms": 284.695163,
+            "first_eval_ms": 36.973154,
+            "constructor_and_eval_ms": 321.668317,
+            "warm_eval_ms": 27.845547
+          },
+          {
+            "hull_only_ms": 270.480533,
+            "constructor_ms": 280.496301,
+            "first_eval_ms": 37.687224,
+            "constructor_and_eval_ms": 318.183525,
+            "warm_eval_ms": 28.181181
+          },
+          {
+            "hull_only_ms": 275.348213,
+            "constructor_ms": 275.431136,
+            "first_eval_ms": 37.551234,
+            "constructor_and_eval_ms": 312.98237,
+            "warm_eval_ms": 26.935507
+          },
+          {
+            "hull_only_ms": 269.849573,
+            "constructor_ms": 279.387869,
+            "first_eval_ms": 36.921764,
+            "constructor_and_eval_ms": 316.309633,
+            "warm_eval_ms": 27.506336
+          },
+          {
+            "hull_only_ms": 258.067026,
+            "constructor_ms": 265.072753,
+            "first_eval_ms": 35.312189,
+            "constructor_and_eval_ms": 300.384942,
+            "warm_eval_ms": 27.609362
+          }
+        ],
+        "adjacency": [
+          {
+            "hull_only_ms": 58.439212,
+            "constructor_ms": 65.434875,
+            "first_eval_ms": 38.414861,
+            "constructor_and_eval_ms": 103.849736,
+            "warm_eval_ms": 29.489738
+          },
+          {
+            "hull_only_ms": 58.576909,
+            "constructor_ms": 66.318397,
+            "first_eval_ms": 36.895084,
+            "constructor_and_eval_ms": 103.213481,
+            "warm_eval_ms": 29.680706
+          },
+          {
+            "hull_only_ms": 57.940686,
+            "constructor_ms": 66.608755,
+            "first_eval_ms": 36.390355,
+            "constructor_and_eval_ms": 102.99911,
+            "warm_eval_ms": 27.142009
+          },
+          {
+            "hull_only_ms": 58.817841,
+            "constructor_ms": 66.095703,
+            "first_eval_ms": 37.833382,
+            "constructor_and_eval_ms": 103.929085,
+            "warm_eval_ms": 29.7318
+          },
+          {
+            "hull_only_ms": 57.884444,
+            "constructor_ms": 67.64723,
+            "first_eval_ms": 37.534809,
+            "constructor_and_eval_ms": 105.182039,
+            "warm_eval_ms": 27.88229
+          },
+          {
+            "hull_only_ms": 60.854242,
+            "constructor_ms": 69.097614,
+            "first_eval_ms": 37.176926,
+            "constructor_and_eval_ms": 106.27454,
+            "warm_eval_ms": 27.903303
+          },
+          {
+            "hull_only_ms": 58.335208,
+            "constructor_ms": 65.509441,
+            "first_eval_ms": 37.717337,
+            "constructor_and_eval_ms": 103.226778,
+            "warm_eval_ms": 28.135836
+          },
+          {
+            "hull_only_ms": 59.954075,
+            "constructor_ms": 67.966593,
+            "first_eval_ms": 40.019404,
+            "constructor_and_eval_ms": 107.985997,
+            "warm_eval_ms": 29.125828
+          },
+          {
+            "hull_only_ms": 58.942483,
+            "constructor_ms": 67.310893,
+            "first_eval_ms": 36.042314,
+            "constructor_and_eval_ms": 103.353207,
+            "warm_eval_ms": 27.328264
+          }
+        ],
+        "numpy_batched": [
+          {
+            "hull_only_ms": 2.26306,
+            "constructor_ms": 11.514944,
+            "first_eval_ms": 42.179223,
+            "constructor_and_eval_ms": 53.694167,
+            "warm_eval_ms": 31.238236
+          },
+          {
+            "hull_only_ms": 2.161636,
+            "constructor_ms": 10.646756,
+            "first_eval_ms": 37.635823,
+            "constructor_and_eval_ms": 48.282579,
+            "warm_eval_ms": 29.140122
+          },
+          {
+            "hull_only_ms": 1.903271,
+            "constructor_ms": 9.984485,
+            "first_eval_ms": 35.977197,
+            "constructor_and_eval_ms": 45.961682,
+            "warm_eval_ms": 26.973184
+          },
+          {
+            "hull_only_ms": 2.172602,
+            "constructor_ms": 10.638856,
+            "first_eval_ms": 37.837122,
+            "constructor_and_eval_ms": 48.475978,
+            "warm_eval_ms": 28.339151
+          },
+          {
+            "hull_only_ms": 1.983743,
+            "constructor_ms": 10.202288,
+            "first_eval_ms": 37.394306,
+            "constructor_and_eval_ms": 47.596594,
+            "warm_eval_ms": 28.721631
+          },
+          {
+            "hull_only_ms": 1.941854,
+            "constructor_ms": 10.190273,
+            "first_eval_ms": 36.763038,
+            "constructor_and_eval_ms": 46.953311,
+            "warm_eval_ms": 29.746549
+          },
+          {
+            "hull_only_ms": 2.109303,
+            "constructor_ms": 11.004055,
+            "first_eval_ms": 37.320101,
+            "constructor_and_eval_ms": 48.324156,
+            "warm_eval_ms": 27.696697
+          },
+          {
+            "hull_only_ms": 2.283027,
+            "constructor_ms": 10.562113,
+            "first_eval_ms": 37.240597,
+            "constructor_and_eval_ms": 47.80271,
+            "warm_eval_ms": 28.638457
+          },
+          {
+            "hull_only_ms": 2.014404,
+            "constructor_ms": 10.210186,
+            "first_eval_ms": 35.341585,
+            "constructor_and_eval_ms": 45.551771,
+            "warm_eval_ms": 26.324587
+          }
+        ],
+        "rust": [
+          {
+            "hull_only_ms": 1.015093,
+            "constructor_ms": 10.067169,
+            "first_eval_ms": 40.50778,
+            "constructor_and_eval_ms": 50.574949,
+            "warm_eval_ms": 29.278974
+          },
+          {
+            "hull_only_ms": 0.916066,
+            "constructor_ms": 9.345063,
+            "first_eval_ms": 37.60421,
+            "constructor_and_eval_ms": 46.949273,
+            "warm_eval_ms": 29.813365
+          },
+          {
+            "hull_only_ms": 0.909867,
+            "constructor_ms": 9.297539,
+            "first_eval_ms": 36.857123,
+            "constructor_and_eval_ms": 46.154662,
+            "warm_eval_ms": 27.054978
+          },
+          {
+            "hull_only_ms": 0.80535,
+            "constructor_ms": 8.822851,
+            "first_eval_ms": 36.226499,
+            "constructor_and_eval_ms": 45.04935,
+            "warm_eval_ms": 27.711436
+          },
+          {
+            "hull_only_ms": 0.992165,
+            "constructor_ms": 9.450102,
+            "first_eval_ms": 40.049164,
+            "constructor_and_eval_ms": 49.499266,
+            "warm_eval_ms": 32.862683
+          },
+          {
+            "hull_only_ms": 0.964875,
+            "constructor_ms": 9.663567,
+            "first_eval_ms": 38.499173,
+            "constructor_and_eval_ms": 48.16274,
+            "warm_eval_ms": 27.463945
+          },
+          {
+            "hull_only_ms": 0.81017,
+            "constructor_ms": 8.884678,
+            "first_eval_ms": 37.105032,
+            "constructor_and_eval_ms": 45.98971,
+            "warm_eval_ms": 28.594313
+          },
+          {
+            "hull_only_ms": 0.996532,
+            "constructor_ms": 9.402048,
+            "first_eval_ms": 39.141422,
+            "constructor_and_eval_ms": 48.54347,
+            "warm_eval_ms": 29.515867
+          },
+          {
+            "hull_only_ms": 0.79023,
+            "constructor_ms": 8.543551,
+            "first_eval_ms": 34.634542,
+            "constructor_and_eval_ms": 43.178093,
+            "warm_eval_ms": 26.481253
+          }
+        ]
+      },
+      "medians": {
+        "original": {
+          "hull_only_ms": 270.480533,
+          "constructor_ms": 279.387869,
+          "first_eval_ms": 37.551234,
+          "constructor_and_eval_ms": 316.309633,
+          "warm_eval_ms": 27.609362
+        },
+        "adjacency": {
+          "hull_only_ms": 58.576909,
+          "constructor_ms": 66.608755,
+          "first_eval_ms": 37.534809,
+          "constructor_and_eval_ms": 103.849736,
+          "warm_eval_ms": 28.135836
+        },
+        "numpy_batched": {
+          "hull_only_ms": 2.109303,
+          "constructor_ms": 10.562113,
+          "first_eval_ms": 37.320101,
+          "constructor_and_eval_ms": 47.80271,
+          "warm_eval_ms": 28.638457
+        },
+        "rust": {
+          "hull_only_ms": 0.916066,
+          "constructor_ms": 9.345063,
+          "first_eval_ms": 37.60421,
+          "constructor_and_eval_ms": 46.949273,
+          "warm_eval_ms": 28.594313
+        }
+      }
+    }
+  },
+  "cpu": "Intel Xeon E5-2630 v4",
+  "python_environment": "MolI_dev@3.14",
+  "input_selection": "Single-model PDB ATOM records. C-alpha anchors and all other ATOM records as destinations.",
+  "timing_scope": "Hull-only measurements reuse one Delaunay mesh. Complete measurements construct a fresh Delaunay object with QJ and evaluate 24 fields using the same NumPy evaluator.",
+  "peak_process_rss_kib": 89476,
+  "elapsed_s": 18.43,
+  "native_probe": {
+    "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "arguments": [
+      "--edition=2021",
+      "--crate-type=cdylib",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "panic=abort"
+    ],
+    "binding": "ctypes",
+    "compile_elapsed_s": 0.41,
+    "compile_peak_rss_kib": 149904,
+    "working_directory": "/tmp/lindelint-acceleration.zuJjOm",
+    "files_sha256": {
+      "benchmark.py": "4ccf67644a12f01354863081a269f83a1ad2bffa68b29618fd2e96d7d0782730",
+      "baseline.py": "abb649d3136006bdfee9f95516f1c99fe9d0ac56ab794d5f8800b5174e782d6c",
+      "hull.rs": "953aa4b50046ad370e3e7674473006e98ea98d429edc3c97bb8de4a00c7b1065",
+      "libhull.so": "0872b5c28e41e5c3031412e7a52894120a2f8b0e87cd09ac58a980b1ca8bb406"
+    }
+  },
+  "adjacency_behavior_controls": {
+    "n_anchors_0": {
+      "outcome": "query: AttributeError",
+      "warnings": [],
+      "legacy_parity": true
+    },
+    "n_anchors_1": {
+      "outcome": "query: AttributeError",
+      "warnings": [],
+      "legacy_parity": true
+    },
+    "n_anchors_2": {
+      "outcome": "query: AttributeError",
+      "warnings": [],
+      "legacy_parity": true
+    },
+    "n_anchors_3": {
+      "outcome": "query: AttributeError",
+      "warnings": [],
+      "legacy_parity": true
+    },
+    "duplicate": {
+      "outcome": "success",
+      "warnings": [],
+      "legacy_parity": true
+    },
+    "rank_deficient": {
+      "outcome": "constructor: QhullError",
+      "warnings": [],
+      "legacy_parity": true
+    },
+    "nearly_singular": {
+      "outcome": "success",
+      "warnings": [],
+      "legacy_parity": true
+    },
+    "reversed_face_and_vertex_order": {
+      "opposites_match": true
+    }
+  }
+}

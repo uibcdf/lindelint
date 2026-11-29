@@ -19,6 +19,9 @@ LinDelInt is the high-performance interpolation engine for the **MolSysSuite**. 
 ## Table of Contents
 
 - [Architecture](architecture.md): Internal logic and triangulation.
+- [Interpolation and Rust plan](interpolation_plan.md)
+- [Geometry correction study](geometry_correction_study.md)
+- [Elastic-network research record](elastic_network_research.md): Candidate methods, controls and performance evidence.
 - [Vectorization Plan](vectorization.md): Comparison between original and vectorized engines.
 - [SMonitor Integration](smonitor_integration.md): Diagnostic codes and signals.
 - [Testing Strategy](testing_strategy.md): Tiers of verification.

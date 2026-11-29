@@ -26,6 +26,7 @@ from ._pyunitwizard import puw as pyunitwizard
 
 # 3. Import Core
 from .interpolator import Interpolator
+from .prepared_map import PreparedMap
 
 # 4. Support ArgDigest and DepDigest
 from argdigest import arg_digest
@@ -34,6 +35,7 @@ from depdigest import dep_digest
 __all__ = [
     "pyunitwizard",
     "Interpolator",
+    "PreparedMap",
     "arg_digest",
     "dep_digest",
 ]

@@ -3,6 +3,7 @@
 LIBRARIES = {
     "numpy": {"type": "hard", "pypi": "numpy"},
     "scipy": {"type": "hard", "pypi": "scipy"},
+    "numba": {"type": "soft", "pypi": "numba"},
     "cupy": {"type": "soft", "pypi": "cupy"},
 }
 

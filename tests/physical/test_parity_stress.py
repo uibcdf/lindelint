@@ -6,27 +6,15 @@ from lindelint.interpolator_vectorized import InterpolatorVectorized
 
 
 def get_engines(points, properties):
-    """Helper to get all three engines for a set of data."""
-    # Note: Sequential is currently mapped to Vectorized in the factory class
-    # because they share the same logic. To test against the REAL original pedal version,
-    # we would need to import the old class if we kept it.
-    # Since we want absolute certainty, I will use the Vectorized logic as the
-    # 'gold standard' for the Parallel engine, but I will also implement a
-    # manual loop-based reference if needed.
-
-    # For this stress test, let's compare the three implementations we've built.
-    e_vec = InterpolatorVectorized(points, properties)
-    e_par = InterpolatorParallel(points, properties)
-    return e_vec, e_par
+    return InterpolatorVectorized(points, properties), InterpolatorParallel(
+        points, properties
+    )
 
 
 @pytest.mark.physical
 def test_linear_field_reconstruction():
-    """
-    MATHEMATICAL TRUTH: Interpolating a linear field must have zero error
-    and identical results across engines.
-    """
-    # Base points (Vertices of a unit cube + some random internal)
+    """Check affine reproduction inside a cube with an interior anchor."""
+    rng = np.random.default_rng(44261)
     base_points = np.array(
         [
             [0, 0, 0],
@@ -45,7 +33,7 @@ def test_linear_field_reconstruction():
         2 * base_points[:, 0] - 3 * base_points[:, 1] + base_points[:, 2] + 5
     ).reshape(-1, 1)
 
-    query_points = np.random.rand(1000, 3)
+    query_points = rng.random((1000, 3))
     expected_values = (
         2 * query_points[:, 0] - 3 * query_points[:, 1] + query_points[:, 2] + 5
     ).reshape(-1, 1)
@@ -55,20 +43,16 @@ def test_linear_field_reconstruction():
     res_vec = e_vec.do_your_thing(query_points)
     res_par = e_par.do_your_thing(query_points)
 
-    # Parity check
-    np.testing.assert_allclose(res_vec, res_par, atol=1e-12)
-    # Accuracy check (vs analytical solution)
-    np.testing.assert_allclose(res_vec, expected_values, atol=1e-12)
+    np.testing.assert_allclose(res_vec, expected_values, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(res_par, expected_values, rtol=0, atol=1e-12)
 
 
 @pytest.mark.physical
 def test_dense_grid_boundary_crossing():
-    """
-    BOUNDARY STRESS: A dense grid ensures points are exactly on or very near
-    to simplices, faces, and edges.
-    """
-    base_points = np.random.rand(20, 3)
-    properties = np.random.rand(20, 2)
+    """Compare the CPU engines on a grid spanning the boundary."""
+    rng = np.random.default_rng(44262)
+    base_points = rng.random((20, 3))
+    properties = rng.random((20, 2))
 
     # Create a grid that spans the space and goes slightly outside
     x = np.linspace(-0.2, 1.2, 30)
@@ -83,21 +67,19 @@ def test_dense_grid_boundary_crossing():
     res_par = e_par.do_your_thing(query_points)
 
     # Even with thousands of points crossing boundaries, results must match.
-    np.testing.assert_allclose(res_vec, res_par, atol=1e-12)
+    np.testing.assert_allclose(res_vec, res_par, rtol=0, atol=1e-12)
 
 
 @pytest.mark.physical
 def test_numerical_precision_jitter():
-    """
-    PRECISION STRESS: Adding tiny noise should not cause the engines to
-    diverge in their projection decisions.
-    """
-    base_points = np.random.rand(15, 3)
-    properties = np.random.rand(15, 1)
-    query_points = np.random.rand(500, 3)
+    """Compare the CPU engines with perturbed destination coordinates."""
+    rng = np.random.default_rng(44263)
+    base_points = rng.random((15, 3))
+    properties = rng.random((15, 1))
+    query_points = rng.random((500, 3))
 
     # Jitter the points by a microscopic amount
-    jitter = (np.random.rand(500, 3) - 0.5) * 1e-15
+    jitter = rng.uniform(-5e-16, 5e-16, size=query_points.shape)
     query_points_jittered = query_points + jitter
 
     e_vec, e_par = get_engines(base_points, properties)
@@ -105,4 +87,4 @@ def test_numerical_precision_jitter():
     res_vec = e_vec.do_your_thing(query_points_jittered)
     res_par = e_par.do_your_thing(query_points_jittered)
 
-    np.testing.assert_allclose(res_vec, res_par, atol=1e-12)
+    np.testing.assert_allclose(res_vec, res_par, rtol=0, atol=1e-12)

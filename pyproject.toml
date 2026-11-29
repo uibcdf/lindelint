@@ -61,14 +61,16 @@ include = ["lindelint*"]
 # Ref https://setuptools.pypa.io/en/latest/userguide/datafiles.html#package-data
 [tool.pytest.ini_options]
 minversion = "6.0"
-addopts = "-ra -q"
+addopts = "-ra -q --strict-markers"
 testpaths = [
     "tests",
 ]
+norecursedirs = ["dist", "*.egg-info", ".tox"]
 markers = [
     "smoke: quick tests for core functionality and imports",
-    "physical: tests that verify physical correctness of the models",
-    "integration: tests for cross-library interoperability (e.g. molsysmt)",
+    "physical: numerical and geometric interpolation checks",
+    "integration: checks that exercise optional providers or external integrations",
+    "heavy: resource-intensive checks",
 ]
 
 [tool.ruff]

@@ -1,5 +1,6 @@
 import smonitor
 from argdigest import arg_digest
+from depdigest import is_installed
 
 from .interpolator_vectorized import InterpolatorVectorized
 
@@ -30,30 +31,26 @@ class Interpolator:
                 f"LinDelInt only works in 2D or 3D space. Current dimension: {dim}"
             )
 
-        if engine == "auto" or engine == "parallel":
-            try:
-                from .interpolator_parallel import InterpolatorParallel
-
-                self._engine = InterpolatorParallel(points, properties)
-                self.engine_type = "parallel"
-            except ImportError:
-                if engine == "parallel":
-                    raise ImportError("Numba is required for the 'parallel' engine.")
+        if engine == "auto":
+            if is_installed("numba"):
+                engine = "parallel"
+            elif is_installed("cupy"):
                 engine = "gpu"
 
-        if (engine == "auto" or engine == "gpu") and self._engine is None:
-            try:
-                from .interpolator_gpu import HAS_CUPY, InterpolatorGPU
+        if engine == "parallel":
+            if not is_installed("numba"):
+                raise ImportError("Numba is required for the 'parallel' engine.")
+            from .interpolator_parallel import InterpolatorParallel
 
-                if HAS_CUPY:
-                    self._engine = InterpolatorGPU(points, properties)
-                    self.engine_type = "gpu"
-                elif engine == "gpu":
-                    raise ImportError("CuPy is required for the 'gpu' engine.")
-            except ImportError:
-                if engine == "gpu":
-                    raise
-                engine = "vectorized"
+            self._engine = InterpolatorParallel(points, properties)
+            self.engine_type = "parallel"
+        elif engine == "gpu":
+            if not is_installed("cupy"):
+                raise ImportError("CuPy is required for the 'gpu' engine.")
+            from .interpolator_gpu import InterpolatorGPU
+
+            self._engine = InterpolatorGPU(points, properties)
+            self.engine_type = "gpu"
 
         if self._engine is None:
             self._engine = InterpolatorVectorized(points, properties)

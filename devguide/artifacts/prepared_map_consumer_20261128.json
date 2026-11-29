@@ -1,0 +1,1161 @@
+{
+  "python": "3.14.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "environment": "MolI_dev@3.14",
+  "cpu_affinity": [
+    5
+  ],
+  "cpu": "Intel Xeon E5-2630 v4",
+  "blas_threads": 1,
+  "coordinate_unit": "nm",
+  "coordinate_atol_nm": 2e-12,
+  "repeats_after_warmup": 5,
+  "spectral_route": "dense NumPy LAPACK",
+  "source_preparation": "public MolSysMT conversion to MolSys once per case, outside timing",
+  "mode_indices": [
+    0,
+    2,
+    5
+  ],
+  "traverse_weights": [
+    1.0,
+    -0.5,
+    0.25
+  ],
+  "providers": {
+    "lindelint": {
+      "head": "459f1986213018d881bd84a5dbd0f9de32c86b1b",
+      "files_sha256": {
+        "lindelint/interpolator_vectorized.py": "e9d6ce429ae9dc0d586c73eda6d52b07215d4ac0f2e4a5a2f6b8f0738f416be6",
+        "lindelint/prepared_map.py": "6d6f2ad4235fe6f63af5d7ea31b9e3f08bcc9f895bb00d71a4dcc67fd20f70d2"
+      }
+    },
+    "elastnetmt": {
+      "head": "51d23498e8683ead7984b1c27a70268a656b0473",
+      "files_sha256": {
+        "elastnetmt/sampling.py": "458a65e98272d0ffc525e987d8f78cddc07b15c943e0aea7329029ef6b1a8983",
+        "elastnetmt/dynamics.py": "a25ba59ea91708e7965d97c1df75ecc6d90c871ef7bba99b5c558c7d00535c23",
+        "elastnetmt/_private/interpolation.py": "e92f5ea7750bd9b4d7fe248be9b03edc2612a60c042e1b37db0603f9fcc256bf"
+      }
+    },
+    "molsysmt": {
+      "head": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+      "files_sha256": {}
+    }
+  },
+  "timing_script": "/tmp/lindelint-acceleration.zuJjOm/benchmark_consumer.py",
+  "timing_script_sha256": "8c1b7243584efc52ef2effbb864fdc72a7f1c49bd491af2cc0f1197fe469f2e0",
+  "method": "Only the scoped interpolation call is substituted in the consumer process. Reused maps employ exact coordinate and ordering equality through a content key.",
+  "cases": {
+    "181L": {
+      "pdb_sha256": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f",
+      "scope": "component",
+      "selection": "atom_name == \"CA\"",
+      "modeled_anchors": 162,
+      "unanchored_selection": "group_name == \"BNZ\"",
+      "fixed": {
+        "structures": 9,
+        "output_atoms": 1441,
+        "unchanged_unanchored_atoms": 6,
+        "max_coordinate_delta_nm": {
+          "direct": 0.0,
+          "fresh_map": 0.0,
+          "reused_map": 0.0
+        },
+        "times": {
+          "direct": [
+            {
+              "ms": 85.15726099722087,
+              "interpolation_calls": [
+                {
+                  "ms": 25.067012989893556,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 74.44572099484503,
+              "interpolation_calls": [
+                {
+                  "ms": 20.853823982179165,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 82.04240701161325,
+              "interpolation_calls": [
+                {
+                  "ms": 22.68435712903738,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 75.54242806509137,
+              "interpolation_calls": [
+                {
+                  "ms": 21.02161687798798,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 74.54811502248049,
+              "interpolation_calls": [
+                {
+                  "ms": 20.77977079898119,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            }
+          ],
+          "fresh_map": [
+            {
+              "ms": 83.70382711291313,
+              "interpolation_calls": [
+                {
+                  "ms": 24.101393064484,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 84.26439808681607,
+              "interpolation_calls": [
+                {
+                  "ms": 25.584259070456028,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 81.51762606576085,
+              "interpolation_calls": [
+                {
+                  "ms": 23.365810979157686,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 77.9855230357498,
+              "interpolation_calls": [
+                {
+                  "ms": 22.374951047822833,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 79.2356061283499,
+              "interpolation_calls": [
+                {
+                  "ms": 24.558094795793295,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            }
+          ],
+          "reused_map": [
+            {
+              "ms": 69.33741690590978,
+              "interpolation_calls": [
+                {
+                  "ms": 0.27897791005671024,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 57.22974217496812,
+              "interpolation_calls": [
+                {
+                  "ms": 0.16068504191935062,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 55.90327293612063,
+              "interpolation_calls": [
+                {
+                  "ms": 0.14963489957153797,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 53.5606739576906,
+              "interpolation_calls": [
+                {
+                  "ms": 0.14681508764624596,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 54.45413594134152,
+              "interpolation_calls": [
+                {
+                  "ms": 0.1721489243209362,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            }
+          ]
+        },
+        "medians_ms": {
+          "direct": {
+            "end_to_end": 75.54242806509137,
+            "interpolation": 21.02161687798798
+          },
+          "fresh_map": {
+            "end_to_end": 81.51762606576085,
+            "interpolation": 24.101393064484
+          },
+          "reused_map": {
+            "end_to_end": 55.90327293612063,
+            "interpolation": 0.16068504191935062
+          }
+        },
+        "signed_mixture_checks": [
+          {
+            "exterior_targets": 366,
+            "cartesian": {
+              "signed_contraction_max_abs": 8.881784197001252e-16,
+              "direct_max_abs": 0.0
+            },
+            "scalar": {
+              "signed_contraction_max_abs": 8.881784197001252e-16,
+              "direct_max_abs": 0.0
+            }
+          }
+        ]
+      },
+      "adaptive": {
+        "structures": 5,
+        "output_atoms": 1441,
+        "unchanged_unanchored_atoms": 6,
+        "max_coordinate_delta_nm": {
+          "direct": 0.0,
+          "fresh_map": 0.0
+        },
+        "times": {
+          "direct": [
+            {
+              "ms": 367.9591428954154,
+              "interpolation_calls": [
+                {
+                  "ms": 22.370671154931188,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 21.885527996346354,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 22.182758897542953,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 367.4377731513232,
+              "interpolation_calls": [
+                {
+                  "ms": 22.209736984223127,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 21.24870684929192,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 21.891501965001225,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 382.51078012399375,
+              "interpolation_calls": [
+                {
+                  "ms": 21.878634113818407,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 22.342192940413952,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 22.261128993704915,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 368.3912919368595,
+              "interpolation_calls": [
+                {
+                  "ms": 22.156991995871067,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 21.675398107618093,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 21.929787937551737,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 364.1558540984988,
+              "interpolation_calls": [
+                {
+                  "ms": 20.969443023204803,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 21.647265879437327,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                },
+                {
+                  "ms": 22.421049885451794,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": false
+                }
+              ]
+            }
+          ],
+          "fresh_map": [
+            {
+              "ms": 377.20656488090754,
+              "interpolation_calls": [
+                {
+                  "ms": 23.85413902811706,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 23.18830997683108,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 22.413298953324556,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 383.6965961381793,
+              "interpolation_calls": [
+                {
+                  "ms": 22.43824885226786,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 22.769419010728598,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 22.93296717107296,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 364.63774321600795,
+              "interpolation_calls": [
+                {
+                  "ms": 22.865160834044218,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 22.365906042978168,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 22.85910095088184,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 368.4611099306494,
+              "interpolation_calls": [
+                {
+                  "ms": 22.49188395217061,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 23.018561070784926,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 23.48684403114021,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 366.71272991225123,
+              "interpolation_calls": [
+                {
+                  "ms": 22.606079932302237,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 23.194910027086735,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                },
+                {
+                  "ms": 23.032445926219225,
+                  "fields": 9,
+                  "anchors": 162,
+                  "targets": 1127,
+                  "map_built": true
+                }
+              ]
+            }
+          ]
+        },
+        "medians_ms": {
+          "direct": {
+            "end_to_end": 367.9591428954154,
+            "interpolation": 65.7621780410409
+          },
+          "fresh_map": {
+            "end_to_end": 368.4611099306494,
+            "interpolation": 68.8334358856082
+          }
+        },
+        "generations": [
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "parents": [
+          -1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "proposals_per_generation": [
+          3,
+          6
+        ],
+        "spectral_solver": "NumPy LAPACK"
+      }
+    },
+    "1TCD": {
+      "pdb_sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+      "scope": "chain",
+      "selection": "chain_id == \"B\" and atom_name == \"CA\"",
+      "modeled_anchors": 249,
+      "unanchored_selection": "chain_id == \"A\"",
+      "fixed": {
+        "structures": 9,
+        "output_atoms": 3983,
+        "unchanged_unanchored_atoms": 1979,
+        "max_coordinate_delta_nm": {
+          "direct": 0.0,
+          "fresh_map": 0.0,
+          "reused_map": 0.0
+        },
+        "times": {
+          "direct": [
+            {
+              "ms": 95.78842483460903,
+              "interpolation_calls": [
+                {
+                  "ms": 22.982972906902432,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 93.5006809886545,
+              "interpolation_calls": [
+                {
+                  "ms": 22.528408095240593,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 95.44331603683531,
+              "interpolation_calls": [
+                {
+                  "ms": 22.88691489957273,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 97.64741500839591,
+              "interpolation_calls": [
+                {
+                  "ms": 23.127470863983035,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 98.60148490406573,
+              "interpolation_calls": [
+                {
+                  "ms": 24.97106301598251,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            }
+          ],
+          "fresh_map": [
+            {
+              "ms": 98.15619909204543,
+              "interpolation_calls": [
+                {
+                  "ms": 25.083936052396894,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 96.34876996278763,
+              "interpolation_calls": [
+                {
+                  "ms": 25.342751061543822,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 96.18403296917677,
+              "interpolation_calls": [
+                {
+                  "ms": 24.602700024843216,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 97.31326997280121,
+              "interpolation_calls": [
+                {
+                  "ms": 24.761792039498687,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 96.9074759632349,
+              "interpolation_calls": [
+                {
+                  "ms": 24.030867032706738,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            }
+          ],
+          "reused_map": [
+            {
+              "ms": 71.8876039609313,
+              "interpolation_calls": [
+                {
+                  "ms": 0.2069571055471897,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 75.60711493715644,
+              "interpolation_calls": [
+                {
+                  "ms": 0.21235086023807526,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 74.12503194063902,
+              "interpolation_calls": [
+                {
+                  "ms": 0.22213999181985855,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 73.07129888795316,
+              "interpolation_calls": [
+                {
+                  "ms": 0.23478781804442406,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 73.71361996047199,
+              "interpolation_calls": [
+                {
+                  "ms": 0.196963082998991,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            }
+          ]
+        },
+        "medians_ms": {
+          "direct": {
+            "end_to_end": 95.78842483460903,
+            "interpolation": 22.982972906902432
+          },
+          "fresh_map": {
+            "end_to_end": 96.9074759632349,
+            "interpolation": 24.761792039498687
+          },
+          "reused_map": {
+            "end_to_end": 73.71361996047199,
+            "interpolation": 0.21235086023807526
+          }
+        },
+        "signed_mixture_checks": [
+          {
+            "exterior_targets": 361,
+            "cartesian": {
+              "signed_contraction_max_abs": 1.7763568394002505e-15,
+              "direct_max_abs": 0.0
+            },
+            "scalar": {
+              "signed_contraction_max_abs": 8.881784197001252e-16,
+              "direct_max_abs": 0.0
+            }
+          }
+        ]
+      },
+      "adaptive": {
+        "structures": 5,
+        "output_atoms": 3983,
+        "unchanged_unanchored_atoms": 1979,
+        "max_coordinate_delta_nm": {
+          "direct": 0.0,
+          "fresh_map": 0.0
+        },
+        "times": {
+          "direct": [
+            {
+              "ms": 734.2378301545978,
+              "interpolation_calls": [
+                {
+                  "ms": 22.773440927267075,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 23.377473931759596,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 24.10233486443758,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 758.3608238492161,
+              "interpolation_calls": [
+                {
+                  "ms": 24.799188133329153,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 24.514250922948122,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 24.169520009309053,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 760.6756589375436,
+              "interpolation_calls": [
+                {
+                  "ms": 24.45513103157282,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 24.942668853327632,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 23.84310611523688,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 740.2959521859884,
+              "interpolation_calls": [
+                {
+                  "ms": 23.96595198661089,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 23.323348024860024,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 24.095118045806885,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            },
+            {
+              "ms": 748.7354010809213,
+              "interpolation_calls": [
+                {
+                  "ms": 23.384433006867766,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 24.196998914703727,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                },
+                {
+                  "ms": 24.139383109286427,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": false
+                }
+              ]
+            }
+          ],
+          "fresh_map": [
+            {
+              "ms": 723.1726699974388,
+              "interpolation_calls": [
+                {
+                  "ms": 24.856637930497527,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 24.842453887686133,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 26.54266287572682,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 752.8966148383915,
+              "interpolation_calls": [
+                {
+                  "ms": 26.605304097756743,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 26.415023021399975,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 25.86984308436513,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 757.206765934825,
+              "interpolation_calls": [
+                {
+                  "ms": 26.861710008233786,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 26.32418996654451,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 26.66356205008924,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 752.1866080351174,
+              "interpolation_calls": [
+                {
+                  "ms": 27.726521948352456,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 26.316560804843903,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 25.744546903297305,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            },
+            {
+              "ms": 754.5233308337629,
+              "interpolation_calls": [
+                {
+                  "ms": 25.2952438313514,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 25.922227883711457,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                },
+                {
+                  "ms": 25.93931695446372,
+                  "fields": 9,
+                  "anchors": 249,
+                  "targets": 1663,
+                  "map_built": true
+                }
+              ]
+            }
+          ]
+        },
+        "medians_ms": {
+          "direct": {
+            "end_to_end": 748.7354010809213,
+            "interpolation": 71.72081503085792
+          },
+          "fresh_map": {
+            "end_to_end": 752.8966148383915,
+            "interpolation": 78.89017020352185
+          }
+        },
+        "generations": [
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "parents": [
+          -1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "proposals_per_generation": [
+          3,
+          6
+        ],
+        "spectral_solver": "NumPy LAPACK"
+      }
+    }
+  },
+  "peak_rss_kib": 366152,
+  "recorded_on": "2026-11-28",
+  "elapsed_s": 20.82,
+  "controls": {
+    "cutoff": "12 angstrom",
+    "boundary": "isolated",
+    "output_selection": "all",
+    "fixed": {
+      "steps_per_direction": 4,
+      "amplitude": "1 angstrom"
+    },
+    "adaptive": {
+      "generations": 2,
+      "max_parents": 2,
+      "amplitude": "0.5 angstrom",
+      "cluster_radius": "0.0001 nm",
+      "seed": 79,
+      "relative_coefficients": [
+        [
+          1,
+          -0.5,
+          0.25
+        ],
+        [
+          -1,
+          0.5,
+          -0.25
+        ],
+        [
+          -0.25,
+          0.5,
+          1
+        ]
+      ]
+    }
+  },
+  "preflight": "A sparse eigensolver and file-backed model timing attempt exceeded its 55 s limit. The benchmark uses a dense solver and a preloaded MolSysMT system in both branches."
+}

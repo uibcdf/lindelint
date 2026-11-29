@@ -1,23 +1,29 @@
 # Architecture
 
-LinDelInt is built around a "Compute Mesh" architecture based on **Delaunay Triangulation**.
+LinDelInt interpolates on a Delaunay triangulation in two or three dimensions.
 
 ## Data Flow
 
-1.  **Ingestion:** Base points and their associated properties are provided.
-2.  **Triangulation:** A Delaunay mesh is constructed using the `Qhull` library (via SciPy).
-3.  **Search:** Query points are mapped to their containing simplex (tetrahedron in 3D, triangle in 2D).
-4.  **Interpolation:** 
-    - **Inside:** Linear interpolation using barycentric coordinates.
-    - **Outside:** Points are projected onto the closest boundary element in a cascading priority: 
-        - Face (Triangle) -> Edge -> Vertex.
+1. Center the source and destination coordinates in the same local frame
+   with a single power-of-two scale.
+2. Construct a candidate Delaunay mesh with SciPy and validate cell
+   orientation, adjacency, source inclusion, the convex boundary and the
+   local empty-circle or empty-sphere condition. Use integer predicates on
+   the stored coordinates when rounding leaves a sign uncertain. Rebuild
+   a rejected candidate by inserting anchors into an exact triangulation.
+3. Verify the barycentric weights in the selected triangle or tetrahedron
+   for interior queries. Project exterior queries onto the Euclidean closest
+   point of the convex hull, with a normal-cone check on the selected
+   boundary feature. Resolve uncertain locations and weights in exact
+   arithmetic.
+4. Apply the weights to the supplied properties. `PreparedMap` stores the
+   sparse interpolation operator for repeated application on fixed geometry.
 
 ## Modular Engines
 
-To balance portability and performance, LinDelInt implements four execution engines:
-- **Sequential:** Legacy logic (used as reference).
-- **Vectorized:** NumPy-based massive array operations (Standard).
-- **Parallel:** Numba-compiled kernels with multi-threading (Extreme CPU).
-- **GPU:** CuPy-based massively parallel execution (Massive Scale).
+All engines select support indices and weights using the same CPU geometry.
 
-The `Interpolator` factory selects the best engine automatically based on the environment.
+- **Vectorized** applies the weights through a SciPy sparse matrix.
+- **Parallel** applies 3D weights with Numba and uses the vectorized route for 2D.
+- **GPU** applies 3D weights with CuPy and uses the vectorized route for 2D.
+- **Sequential** selects the vectorized engine for compatibility.
