@@ -21,6 +21,16 @@ wheel checkpoint already exercises both workflows with a temporary adapter.
 [Current consumer evidence](elastic_network_research.md#consumer-checkpoint-after-cpu-point-location-optimization-2026-11-29) ·
 [Geometry and engine measurements](geometry_correction_study.md)
 
+## 0.3.0 dogfooding
+
+The selected route is an internal Forgejo release with a `0.3.0` source tag
+and a wheel for the resolved Linux development profile. Run the exact-source
+and installed-wheel gates and record the tested scope, wheel digest and
+installation instructions with the release. Use the user guide as the API
+contract for dogfooding and collect regressions in the release issue.
+[Interpolation user guide](../docs/contents/user/interpolator/index.md) ·
+[0.3.0 tracking](https://git.uibcdf.org/MolI/lindelint/issues/6)
+
 ## Evidence and first decision
 
 The 1TCD geometry took 7.7 ms for bare SciPy Delaunay, 248.0 ms to construct
@@ -94,29 +104,20 @@ Keep quantity conversion and shape checks at the Python boundary using
 PyUnitWizard and ArgDigest. Use DepDigest and SMonitor for optional native
 execution and diagnosable geometry failures.
 
-## Optional radial interpolation
+## Radial interpolation handoff
 
-Follow the ProDy `interpolateModel` reference with an optional 3D radial
-interpolation route for the same fixed-geometry field interface. The
-ModeHunter-style formulation uses the Euclidean distance kernel with an
-affine tail. Prototype using SciPy's exact linear radial interpolation
-with zero smoothing and degree one. Compare raw displacements against
-ProDy at `norm=False` and an independent distance-plus-affine solve.
-Test anchor exactness, affine reproduction, degeneracy and duplicate
-anchors. Keep the method's choice of coordinates, support, numerical
-tolerance and exterior extrapolation inspectable.
-[ProDy source](https://github.com/prody/ProDy/blob/cfbbacc60722074c9e91f802f04dba0caee2f1f9/prody/dynamics/editing.py#L501) ·
-[ModeHunter](https://pmc.ncbi.nlm.nih.gov/articles/PMC12285575/) ·
-[SciPy's RBF interface](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html)
+The study used SciPy's `RBFInterpolator` with a linear Euclidean distance
+kernel, an affine tail and zero smoothing. The comparison against ProDy
+at `norm=False` and an independent solve qualified that numerical route
+for the tested fields. The research record covers the timing, exterior
+behavior, bonds and clashes on 181L and 1TCD and discusses conditioning
+and duplicate inputs.
+[Research record](elastic_network_research.md) ·
+[Radial handoff](archive/radial_interpolation_handoff.md)
 
-Profile shared geometry preparation and batched right-hand sides before
-choosing native kernels. The radial method uses global support and may
-require a dense factorization. Use separate time and memory measurements
-for the radial and compact Delaunay routes. Validate how each method treats
-exterior atoms and its effect on bonds and clashes on matched 181L and 1TCD
-targets. Deliver this method as a selectable reconstruction after those
-checks. The Delaunay prepared-map milestone has its own acceptance.
-[LinDelInt radial interpolation proposal](https://git.uibcdf.org/MolI/lindelint/issues/5)
+ElastNetMT owns selectable radial reconstruction using SciPy. LinDelInt
+provides the Delaunay geometry and the prepared-map contract described above.
+[ElastNetMT #14](https://git.uibcdf.org/MolI/elastnetmt/issues/14)
 
 ## Implementation and qualification
 

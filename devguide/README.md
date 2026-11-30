@@ -41,6 +41,6 @@ real-plan requirement, executed source gates and exact-file installed evidence.
 - [Permanent report archive and generated index](archive/README.md)
 
 Before filing or closing a bug or proposal, read the local
-[reporting protocol](reporting_protocol.md), open the owning GitHub issue and
+[reporting protocol](reporting_protocol.md), open the owning issue and
 use the [report template](templates/report.md). Run
 `python devtools/devguide_index.py --check` before committing.

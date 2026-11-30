@@ -29,7 +29,8 @@ These root guides are read-only copies. Propose changes in their canonical repos
 and synchronize them; never edit or format a component copy locally.
 
 Before filing or closing a defect or proposal, read
-`devguide/reporting_protocol.md`. Open the owning GitHub issue first, create
+`devguide/reporting_protocol.md`. Open the owning issue first in the tracker
+recorded in `devguide/ISSUE_TRACKING.md`, create
 the report from `devguide/templates/report.md`, regenerate the indexes, and
 run the offline reporting guard. Closed records stay in the permanent archive.
 

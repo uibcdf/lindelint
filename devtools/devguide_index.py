@@ -19,6 +19,9 @@ INDEXES = {
 
 
 def _issue_link(reference: str) -> str:
+    if reference.startswith("https://"):
+        number = reference.rsplit("/", 1)[1]
+        return f"[Forgejo #{number}]({reference})"
     repository, number = reference.rsplit("#", 1)
     return f"[#{number}](https://github.com/{repository}/issues/{number})"
 

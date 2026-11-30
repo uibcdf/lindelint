@@ -1,6 +1,6 @@
 ---
 summary: One line describing the independently closable theme.
-issue: uibcdf/lindelint#1
+issue: https://git.uibcdf.org/MolI/lindelint/issues/1
 status: open
 opened: 2026-01-01
 closed:

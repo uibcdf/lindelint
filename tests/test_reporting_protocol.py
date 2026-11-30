@@ -20,6 +20,10 @@ class TestReportingProtocol(unittest.TestCase):
         self.assertEqual(
             {report.fields["issue"] for report in reports},
             {
+                "https://git.uibcdf.org/MolI/lindelint/issues/1",
+                "https://git.uibcdf.org/MolI/lindelint/issues/3",
+                "https://git.uibcdf.org/MolI/lindelint/issues/4",
+                "https://git.uibcdf.org/MolI/lindelint/issues/5",
                 "uibcdf/lindelint#13",
                 "uibcdf/lindelint#14",
                 "uibcdf/lindelint#6",
@@ -59,6 +63,25 @@ class TestReportingProtocol(unittest.TestCase):
         self.assertTrue(any("closed reports belong" in error for error in errors))
         self.assertTrue(any("requires an ISO closed date" in error for error in errors))
         self.assertTrue(any("requires guard or normative" in error for error in errors))
+
+    def test_owned_forgejo_issue_and_cross_repository_reference(self):
+        reports, _ = devguide_reports.validate_all()
+        pending = next(
+            report
+            for report in reports
+            if report.fields["issue"] == "uibcdf/lindelint#9"
+        )
+        fields = dict(pending.fields)
+        fields["issue"] = "https://git.uibcdf.org/MolI/lindelint/issues/4"
+        fields["blocked_by"] = ["https://git.uibcdf.org/MolI/elastnetmt/issues/12"]
+        report = devguide_reports.Report(
+            pending.path, fields, pending.kind, pending.archived
+        )
+        self.assertEqual(devguide_reports.validate_report(report), [])
+
+        fields["issue"] = "https://git.uibcdf.org/MolI/elastnetmt/issues/4"
+        errors = devguide_reports.validate_report(report)
+        self.assertTrue(any("issue must be" in error for error in errors))
 
     def test_guard_selectors_are_addressable(self):
         self.assertEqual(

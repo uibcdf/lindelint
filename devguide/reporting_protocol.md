@@ -6,10 +6,12 @@ defines issue identity, statuses, closure evidence and bounded exceptions.
 
 ## Local paths and issue order
 
-Open `uibcdf/lindelint#<number>` before adding a queued report. Use
-`devguide/templates/report.md`, remove `severity` for a proposal and record
-measurements in the developer guide. The GitHub issue holds public state and
-settled facts. Suite-wide policy changes belong to `uibcdf/molsyssuite`.
+Open the owning issue before adding a queued report. Use the full Forgejo
+issue URL for internal work, as described in [Issue tracking](ISSUE_TRACKING.md).
+Keep historical `uibcdf/lindelint#<number>` references in existing reports.
+Use `devguide/templates/report.md`, remove `severity` for a proposal and
+record measurements in the developer guide. Suite-wide policy changes belong
+to MolSysSuite.
 
 - `devguide/pending_bugs/` holds open defects;
 - `devguide/pending_proposals/` holds open proposals;

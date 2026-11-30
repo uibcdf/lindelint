@@ -10,12 +10,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEVGUIDE = ROOT / "devguide"
 REPOSITORY = "uibcdf/lindelint"
+FORGEJO_ISSUES = "https://git.uibcdf.org/MolI/lindelint/issues/"
 OPEN_STATUSES = ("active", "partial", "blocked", "open")
 CLOSED_STATUSES = ("resolved", "withdrawn", "superseded")
 VERIFICATIONS = {"reproduced", "measured", "inspected", "upstream", "asserted"}
 SEVERITIES = {"critical", "high", "medium", "low"}
-OWN_ISSUE = re.compile(rf"^{re.escape(REPOSITORY)}#[1-9]\d*$")
-ISSUE = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$")
+OWN_ISSUE = re.compile(
+    rf"(?:{re.escape(REPOSITORY)}#|{re.escape(FORGEJO_ISSUES)})[1-9]\d*"
+)
+ISSUE = re.compile(
+    r"(?:[\w.-]+/[\w.-]+#|https://(?:git\.uibcdf\.org|github\.com)/"
+    r"[\w.-]+/[\w.-]+/issues/)[1-9]\d*"
+)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 GUARD = re.compile(
     r"^(?:tests|devtools/tests)/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+\.py"
@@ -164,7 +170,10 @@ def validate_report(report: Report) -> list[str]:
         if not fields.get(key)
     ]
     if not OWN_ISSUE.fullmatch(str(fields.get("issue", ""))):
-        errors.append(f"{prefix}: issue must be {REPOSITORY}#<positive integer>")
+        errors.append(
+            f"{prefix}: issue must be {FORGEJO_ISSUES}<positive integer> "
+            f"or {REPOSITORY}#<positive integer>"
+        )
     if not DATE.fullmatch(str(fields.get("opened", ""))):
         errors.append(f"{prefix}: opened must be an ISO date")
 

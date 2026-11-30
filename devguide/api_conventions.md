@@ -6,12 +6,9 @@ To ensure consistency within the **MolSysSuite**, LinDelInt follows strict conve
 
 The primary class is `Interpolator`. It is initialized with base data and provides a unified method for interpolation.
 
-### Method Naming
-
-| Method | Intent | Status |
-| :--- | :--- | :--- |
-| `do_your_thing(points)` | Main execution method. | **Legacy** (Current) |
-| `interpolate(points)` | Alias for `do_your_thing`. | **Recommended** (Future) |
+`do_your_thing(points)` evaluates the fields supplied at construction. See the
+[interpolation user guide](../docs/contents/user/interpolator/index.md) for the
+public geometry, unit and array contracts of `Interpolator` and `PreparedMap`.
 
 ### Input Standards
 

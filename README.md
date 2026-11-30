@@ -9,9 +9,23 @@
 [![GitHub release](https://img.shields.io/github/v/release/uibcdf/lindelint)](https://github.com/uibcdf/lindelint/releases/latest)
 [![Conda](https://img.shields.io/conda/vn/uibcdf/lindelint)](https://anaconda.org/uibcdf/lindelint)
 
-Coverage: LinDelINT Python tests, uploaded from Linux/Python 3.13 on eligible full CI runs; weekly and conditional nightly recovery retain the existing cadence. The badge reflects the last uploaded report, which may lag later direct or skip-CI commits; it does not certify a full matrix or scientific correctness.
+Coverage: LinDelInt Python tests, uploaded from Linux/Python 3.13 on eligible full CI runs; weekly and conditional nightly recovery retain the existing cadence. The badge reflects the last uploaded report, which may lag later direct or skip-CI commits; it does not certify a full matrix or scientific correctness.
 
-Linear Delaunay Interpolator of scalar and vectorial fields (off-grid).
+LinDelInt interpolates scalar and vector fields on scattered points in 2D and
+3D. Within a given triangle or tetrahedron, it uses the same linear barycentric
+rule as SciPy's `LinearNDInterpolator`.
+[SciPy reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.LinearNDInterpolator.html)
+
+LinDelInt uses `scipy.spatial.Delaunay` to propose a mesh and checks both the
+mesh and the interpolation weights. It can rebuild a rejected mesh or resolve
+an uncertain query with exact arithmetic. For a query outside the convex hull,
+it evaluates the field at the Euclidean closest point on the hull.
+[Geometry implementation](devguide/architecture.md)
+
+For fixed source and destination points, `PreparedMap` stores inspectable sparse
+weights. Reuse the map to interpolate new fields and apply its adjoint to
+transfer loads from the destinations to the source points.
+[Interpolation user guide](docs/contents/user/interpolator/index.md)
 
 Distribution status: the Conda badge reports historical public availability
 (latest inspected release: 0.2.0). Current source targets Python 3.11–3.14;
