@@ -5,10 +5,31 @@ from depdigest import is_installed
 from .interpolator_vectorized import InterpolatorVectorized
 
 
+def _automatic_engine(dimension):
+    if is_installed("numba"):
+        try:
+            from .interpolator_parallel import InterpolatorParallel
+        except (ImportError, OSError):
+            pass
+        else:
+            return "parallel", InterpolatorParallel
+
+    if dimension == 3 and is_installed("cupy"):
+        try:
+            from .interpolator_gpu import InterpolatorGPU, _has_cuda_device
+        except (ImportError, OSError):
+            pass
+        else:
+            if _has_cuda_device():
+                return "gpu", InterpolatorGPU
+
+    return "vectorized", InterpolatorVectorized
+
+
 class Interpolator:
     """
     High-level interface for Linear Delaunay Interpolation.
-    Automatically selects the most efficient engine available.
+    Selects an available execution engine automatically by default.
     """
 
     @arg_digest()
@@ -16,8 +37,6 @@ class Interpolator:
 
         self.points = points
         self.properties = properties
-        self.engine_type = engine
-        self._engine = None
 
         # --- SMonitor Diagnostic: Dimension Check ---
         dim = points.shape[1]
@@ -32,32 +51,28 @@ class Interpolator:
             )
 
         if engine == "auto":
-            if is_installed("numba"):
-                engine = "parallel"
-            elif is_installed("cupy"):
-                engine = "gpu"
-
-        if engine == "parallel":
+            engine, backend = _automatic_engine(dim)
+        elif engine == "parallel":
             if not is_installed("numba"):
                 raise ImportError("Numba is required for the 'parallel' engine.")
             from .interpolator_parallel import InterpolatorParallel
 
-            self._engine = InterpolatorParallel(points, properties)
-            self.engine_type = "parallel"
+            backend = InterpolatorParallel
         elif engine == "gpu":
             if not is_installed("cupy"):
                 raise ImportError("CuPy is required for the 'gpu' engine.")
             from .interpolator_gpu import InterpolatorGPU
 
-            self._engine = InterpolatorGPU(points, properties)
-            self.engine_type = "gpu"
-
-        if self._engine is None:
-            self._engine = InterpolatorVectorized(points, properties)
-            if engine == "sequential":
-                self.engine_type = "sequential (vectorized fallback)"
-            else:
-                self.engine_type = "vectorized"
+            backend = InterpolatorGPU
+        else:
+            backend = InterpolatorVectorized
+            engine = (
+                "sequential (vectorized fallback)"
+                if engine == "sequential"
+                else "vectorized"
+            )
+        self._engine = backend(points, properties)
+        self.engine_type = engine
 
     def do_your_thing(self, points):
         """

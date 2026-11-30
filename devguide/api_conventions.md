@@ -25,8 +25,13 @@ field values agree. Conflicting values raise `ValueError`.
 ## Parameter Handling
 
 - All public methods must be decorated with `@arg_digest()` to ensure point arrays are correctly formed.
-- Execution engines are selected at instantiation. `auto` checks for Numba
-  and CuPy in that order, then uses the vectorized engine when both are absent.
+- Execution engines are selected at instantiation. `auto` tries to import
+  Numba first, then tries CuPy with a usable CUDA device for 3D inputs.
+  If neither route is available, it uses the vectorized engine. Explicit
+  engine requests report their dependency or runtime errors.
+- On import, LinDelInt keeps an active PyUnitWizard policy. In a fresh process,
+  it declares the MolSysSuite standard units and identifies their provenance
+  as `lindelint`.
 
 ## Fixed-geometry interpolation
 

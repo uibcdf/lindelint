@@ -23,7 +23,7 @@ requires-python = ">=3.11,<3.15"
 dependencies = [
     "numpy",
     "scipy",
-    "pyunitwizard",
+    "pyunitwizard>=0.25.0",
     "smonitor",
     "argdigest",
     "depdigest",

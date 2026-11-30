@@ -1,60 +1,35 @@
-# Optimization Strategy: The Three Levels of Performance
+# Execution engines and performance
 
-LinDelInt is designed to be the high-performance interpolation engine of the **MolSysSuite**. To handle everything from small peptides to cellular-scale systems, we follow a tiered optimization strategy.
+The engines share one CPU implementation of Delaunay point location, closest
+hull projection and weight calculation. The geometry is validated before
+application. It uses exact arithmetic when floating-point checks leave a
+geometric decision uncertain.
 
-## Level 1: NumPy Vectorization (Standard Engine)
-*Current Status: Implemented and Validated.*
+| Engine | Weight application | Optional dependency |
+| --- | --- | --- |
+| `vectorized` | SciPy sparse matrix in 2D and 3D | |
+| `parallel` | Numba in 3D and the vectorized route in 2D | Numba |
+| `gpu` | CuPy in 3D and the vectorized route in 2D | CuPy |
+| `sequential` | The vectorized route for compatibility | |
 
-The first level of optimization replaces sequential Python loops with massive array operations using **NumPy**.
+The default `auto` selection first tries to import the Numba engine. For 3D
+inputs it then considers CuPy and checks for a usable CUDA device. If neither
+engine is available, LinDelInt uses the vectorized route. An explicit engine
+request reports its dependency or runtime errors.
 
-- **Mechanism:** Utilizes `numpy.einsum`, broadcasting, and boolean masking to process thousands of query points simultaneously.
-- **Advantages:** 
-    - **Portability:** Requires no additional dependencies beyond NumPy and SciPy.
-    - **Efficiency:** Provides a ~5x-12x speedup over the original sequential implementation.
-    - **Parity:** Guaranteed bit-wise identical results with the original algorithm.
-- **Target Use Case:** Standard protein dynamics, interactive visualization, and typical researcher workstations.
+## Performance evidence
 
-## Level 2: Numba-Accelerated Parallelism (Advanced CPU)
-*Current Status: Proposed.*
+Separate fresh-map construction from repeated field application in a
+benchmark. `PreparedMap` stores a sparse operator for repeated fields on fixed
+ordered source and target coordinates. For new maps, the measured CPU
+point-location and projection improvement reduced end-to-end preparation time
+by 20% on 181L, 39% on 1TCD and 28% on a 4,000-anchor uniform cloud. The
+optional triangulation prototypes and their workloads are recorded in the
+geometry study.
+[Prepared map contract](api_conventions.md#fixed-geometry-interpolation) ·
+[Measured CPU and GPU experiments](geometry_correction_study.md)
 
-The second level targets the limitations of the Python Global Interpreter Lock (GIL) and the memory overhead of intermediate NumPy arrays.
-
-- **Mechanism:** Uses `numba.njit(parallel=True)` and `prange` to compile the interpolation logic into machine code.
-- **Key Improvements:**
-    - **Kernel Fusion:** Combines multiple projection steps (Inside -> Faces -> Edges) into a single pass, drastically reducing memory bandwidth usage.
-    - **Multi-threading:** Automatically distributes point batches across all available CPU cores.
-- **Expected Impact:** An additional 3x-8x speedup over the vectorized engine on multi-core systems.
-- **Target Use Case:** Long MD trajectories (50k+ frames), multi-residue coarse-grained models, and high-throughput screening.
-
-## Level 3: GPU-Powered Computation (Supramolecular Scale)
-*Current Status: Implemented.*
-
-The final level moves the computation to the Graphics Processing Unit (GPU) for massively parallel execution using **CuPy**.
-
-- **Mechanism:** Integration with **CuPy** (a NumPy-compatible library for CUDA).
-- **Strategy:**
-    - **CPU-Triangulation:** Delaunay triangulation (Qhull) remains on the CPU.
-    - **GPU-Interpolation:** Points and pre-calculated geometry are uploaded to the GPU for projection.
-- **Expected Impact:** 50x-100x speedup for systems with millions of query points.
-- **Target Use Case:** Cellular-scale dynamics (ribosomes, viruses), electron density map fitting, and SAXS/FRET point-cloud processing.
-
----
-
-## Performance Benchmark Results (Real World)
-
-The following benchmarks were performed on a standard workstation using a 3D system with 50,000 query points.
-
-| Engine | Points (3D) | Speed (s) | Speedup | Dependencies |
-| :--- | :--- | :--- | :--- | :--- |
-| Sequential (Original) | 50,000 | 4.0914 | 1.0x | NumPy, SciPy |
-| **Vectorized (Level 1)** | 50,000 | 0.2434 | **16.8x** | NumPy, SciPy |
-| **Parallel (Level 2)** | 50,000 | 0.0944 | **43.3x** | Numba, NumPy, SciPy |
-| GPU (Level 3) | 50,000 | *TBD* | *~100x* | CuPy, CUDA |
-
-### Engine Selection Logic
-
-The `Interpolator` class now includes an `engine` parameter:
-- `'auto'` (default): Tries `parallel` first, fallbacks to `vectorized`.
-- `'parallel'`: Forces Numba-accelerated multi-threading.
-- `'vectorized'`: Forces NumPy-based massive array operations.
-- `'sequential'`: Forces the robust sequential-logic fallback.
+Choose an engine with matched application-level timing and an explicit
+thread budget. Include geometry setup, field application and transfers when
+they are part of the workflow. Report warm repeated application separately
+when geometry and data stay resident.

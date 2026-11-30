@@ -11,6 +11,19 @@ registers the test markers and rejects unknown markers.
 | `python -m pytest -m integration` | Actual CuPy execution when CuPy and a CUDA device are available. The test reports a skip when CuPy is absent or the runtime reports zero devices. |
 | `python -m pytest tests/physical/test_geometry_regressions.py` | Verify the cube, grid, thin-box, translation and hull-crossing regressions. |
 
+## Optional engines and unit policy
+
+`tests/test_engine_selection.py` covers automatic CPU fallback when an
+optional backend is absent, when a backend import fails and when CUDA
+reports zero devices or a runtime error. It also exercises explicit
+requests for the same unavailable backend.
+
+`tests/test_unit_policy.py` starts fresh processes to check two import
+orders. A configured process keeps the application's form, parser,
+standard units and provenance. An unconfigured process receives the
+MolSysSuite defaults. The check uses the same Lindelint source or
+installed package as its parent test.
+
 ## Independent geometric checks
 
 Inside a simplex, affine fields reproduce their value at the query. Outside,

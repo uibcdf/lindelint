@@ -10,6 +10,16 @@ except ModuleNotFoundError as error:
     HAS_CUPY = False
 
 
+def _has_cuda_device():
+    if not HAS_CUPY:
+        return False
+    runtime = cp.cuda.runtime
+    try:
+        return runtime.getDeviceCount() > 0
+    except runtime.CUDARuntimeError:
+        return False
+
+
 class InterpolatorGPU:
     """Apply shared interpolation weights to 3D fields with CuPy."""
 

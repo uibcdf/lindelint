@@ -11,6 +11,13 @@ pytestmark = pytest.mark.physical
 CUBE = np.array(list(product((0.0, 1.0), repeat=3)))
 
 
+def test_vectorized_interpolates_a_two_dimensional_triangle():
+    anchors = np.vstack((np.zeros(2), np.eye(2)))
+    query = np.array([[0.25, 0.25]])
+    interpolator = Interpolator(anchors, anchors[:, :1], engine="vectorized")
+    np.testing.assert_array_equal(interpolator.do_your_thing(query), [[0.25]])
+
+
 @pytest.mark.parametrize("engine", ("prepared", "vectorized", "parallel"))
 def test_cube_projects_to_the_near_face(engine):
     target = np.array([[0.2, -0.25, 0.45], [1.0, 0.0, 1.0 + 2.0**-24]])
