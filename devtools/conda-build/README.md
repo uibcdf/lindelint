@@ -1,4 +1,4 @@
-# LinDelINT Conda publication
+# LinDelInt Conda publication
 
 Owning review: uibcdf/lindelint#13; suite contract: uibcdf/molsyssuite#45.
 

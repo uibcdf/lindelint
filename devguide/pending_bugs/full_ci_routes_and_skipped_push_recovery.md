@@ -17,7 +17,7 @@ supersedes: []
 
 ## What
 
-Implement uibcdf/molsyssuite#39 in LinDelINT without changing its scientific
+Implement uibcdf/molsyssuite#39 in LinDelInt without changing its scientific
 implementation. Baseline main ed588ab had no required PR/checks. Existing
 CI covers Python 3.11–3.13 on Linux and macOS with complete distributed pytest,
 wheel contents, import, Ruff and reporting gates.

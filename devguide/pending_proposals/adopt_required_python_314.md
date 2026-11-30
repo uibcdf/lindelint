@@ -18,7 +18,7 @@ supersedes: []
 
 MolSysSuite requires every Python member to adopt `>=3.11,<3.15` under
 uibcdf/molsyssuite#51 and immutable `policy-v1.5.3`. Source `0420400a` still
-excluded 3.14. LinDelINT is also the required provider of ElastNetMT under
+excluded 3.14. LinDelInt is also the required provider of ElastNetMT under
 uibcdf/elastnetmt#19, so its interpreter contract must not block that closure.
 
 ## How

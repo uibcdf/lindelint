@@ -155,6 +155,103 @@ error at the 14 source anchors was 7.55e-15. This measures numerical
 agreement on the synthetic fixture. The molecular comparisons and direct
 execution against ProDy are the follow-up tests.
 
+### Matched radial and Delaunay displacements, 2026-11-29
+
+The 181L protein and 1TCD chain B were reconstructed from the same Cα modes
+within each case. MolSysMT provided the ordered atom coordinates and stored
+bonds. The ProDy ANM used a 12 Å cutoff and modes 0, 2 and 5. Their relative
+weights were `[1, -0.5, 0.25]`, scaled to 1 Å terminal nodal RMS in each
+direction of a nine-structure path. Both methods copied the prescribed
+anchor displacements to numerical precision.
+
+SciPy's degree-one linear radial interpolator matched both the independent
+distance-plus-affine solve and ProDy 2.6.1 `interpolateModel(norm=False)`.
+The maximum component differences against ProDy were `3.55e-15` on 181L
+and `8.07e-15` on 1TCD for the unscaled mode fields. The affine test also
+passed at the atom positions outside the hull.
+[SciPy linear radial kernel](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html) ·
+[ProDy interpolation interface](https://bahargroup.org/prody/manual/reference/dynamics/editing.html)
+
+| System | Exterior targets | Maximum bond RMS change, Delaunay / radial | Largest bond change, Delaunay / radial |
+| --- | ---: | ---: | ---: |
+| 181L | 366 | 0.059 / 0.038 Å | 0.672 / 0.288 Å |
+| 1TCD chain B | 361 | 0.108 / 0.057 Å | 1.786 / 0.797 Å |
+
+Bond statistics are maxima over the nine structures and changes relative to
+the stored bond lengths. On 1TCD, the maximum number of new atom pairs
+within 2 Å was two for Delaunay and zero for the radial route. On 181L it was
+zero for both. This contact check excludes bonded pairs and pairs connected
+by two bonds. It is a distance-based measure prior to any force-field
+refinement.
+
+On one CPU core, five warm trials with nine field columns gave fresh
+construction and evaluation medians of 23.08 / 2.98 ms for Delaunay / SciPy
+radial on 181L and 28.32 / 6.57 ms on 1TCD. Reapplying the Delaunay map took
+0.12 and 0.13 ms. Reusing the independent radial factorization and dense
+target basis took 0.42 and 0.92 ms, including each new right-hand-side
+solve. These two paths support testing a selectable radial reconstruction
+across multiple mode mixtures and amplitudes.
+[Radial comparison handoff](archive/radial_interpolation_handoff.md)
+
+### Additional mode mixtures and held-out anchors, 2026-11-29
+
+The extended comparison used the same 181L protein and 1TCD chain B atom
+and bond sets, and Delaunay source `6697a7e`. The ANM used the first six
+non-rigid modes from ProDy 2.6.1 with a 12 Å cutoff. Each system contributed
+six single modes, six two-mode mixtures, six three-mode mixtures and the
+previous three-mode mixture. The new signed weights and sets use NumPy
+seed 55109. Each direction was tested with both signs at terminal nodal
+RMS amplitudes of 0.25, 0.5, 1 and 2 Å. Both routes used the same prescribed
+nodal displacements on all 304 paired terminal structures.
+
+| System | Median bond RMS change at 1 Å, Delaunay / radial | Random-fold displacement RMSE, Delaunay / radial | Sequence-gap displacement RMSE, Delaunay / radial |
+| --- | ---: | ---: | ---: |
+| 181L | 0.065 / 0.045 Å | 0.324 / 0.176 Å | 0.711 / 0.343 Å |
+| 1TCD chain B | 0.148 / 0.091 Å | 0.738 / 0.570 Å | 0.707 / 0.506 Å |
+
+The radial route reduced the within-structure RMS bond change in all 304
+pairs and the largest bond change in 300. New atom pairs within 2 Å
+decreased in 147 pairs and tied in 157 after excluding the original close
+pairs and pairs separated by up to two bonds. The worst 1TCD structure
+at 2 Å nodal RMS had a 15.37 Å displacement at one node. The largest bond
+change in that structure was 13.27 Å with Delaunay and 9.00 Å with radial
+interpolation. These are measurements of unrelaxed reconstructions under
+prescribed elastic-network fields.
+
+Eight random folds withheld each Cα once from the interpolator fits. Two
+additional tests withheld runs of 12 consecutive nodes. Each route predicted
+the six full-model displacements at the held-out sites with each mode
+normalized to 1 Å nodal RMS. These checks measure spatial recovery of known
+ANM displacements on the original geometry. For random folds, the 53
+exterior targets in each system had displacement RMSE of 0.440 / 0.236 Å
+on 181L and 1.299 / 1.015 Å on 1TCD for Delaunay / radial.
+
+### Numerical limits of the linear radial system
+
+The SciPy comparison used 14 synthetic anchors and 25 query points from
+seed 19403, with three field columns. An independent distance-plus-affine
+solve used decimal arithmetic on the original binary64 coordinates. The
+85- and 115-digit calculations agreed to the tested tolerance. Centering
+and uniform power-of-two scaling recovered the two extreme-scale cases
+(`2**-550` and `2**520`) with maximum query error below `8e-15`. The raw
+SciPy calls raised a singular-matrix error on those inputs.
+
+Exact duplicate anchors with conflicting values returned finite magnitudes up
+to `6.47e14` in the raw call. The prototype checks uniqueness and affine rank
+before factorization and rejects duplicates and coplanar anchors. With
+distinct anchors separated by `2**-42`, the normalized SciPy route still had
+maximum anchor error of `4.94e-4` and query error of `8.29e-4`. An extended
+precision residual correction reduced query error to about `3.53e-7` on the
+same case. A correction with a `2**-20` separation gave query error
+`4.80e-14`. The reciprocal condition estimates for the normalized systems
+were `2.33e-4` on 181L, `1.45e-4` on 1TCD and `1.98e-14` for the closest pair.
+
+These measurements inform the optional SciPy radial reconstruction in
+ElastNetMT, including coordinate normalization and checks for uniqueness,
+affine rank and numerical conditioning.
+[ElastNetMT #14](https://git.uibcdf.org/MolI/elastnetmt/issues/14) ·
+[SciPy linear radial input requirements](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html)
+
 ## Perturbation response on atoms and pocket surfaces
 
 **Candidate.** Prepare separate interpolation weights for source and

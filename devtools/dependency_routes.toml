@@ -1,5 +1,5 @@
 schema = "molsyssuite.dependency-routes@2"
-reason = "Inventory every current LinDelINT source/runtime/publication route under uibcdf/lindelint#13."
+reason = "Inventory every current LinDelInt source/runtime/publication route under uibcdf/lindelint#13."
 source_routes = []
 source_reason = "Required runtime providers are resolved from public Conda; no sibling source checkout replaces a required distribution in CI."
 
@@ -56,7 +56,7 @@ reason = "Build bootstrap; consumer runtime is supplied by the independent recip
 [[environments]]
 path = "devtools/conda-envs/importable_env.yaml"
 kind = "resolved-package"
-reason = "Unused legacy counterpart MolSysMT fixture; installs its resolved package rather than LinDelINT source, retains explicit historical dev/default channels, not a public LinDelINT runtime or current CI qualification claim. Any new use needs owner review under #9."
+reason = "Unused legacy counterpart MolSysMT fixture; installs its resolved package rather than LinDelInt source, retains explicit historical dev/default channels, not a public LinDelInt runtime or current CI qualification claim. Any new use needs owner review under #9."
 
 [[workflows]]
 path = ".github/workflows/CI.yaml"

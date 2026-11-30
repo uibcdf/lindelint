@@ -1,4 +1,4 @@
-# LinDelINT development and Conda inputs
+# LinDelInt development and Conda inputs
 
 Routine development uses Python 3.14; source compatibility remains Python
 3.11–3.14. Bootstrap with Conda/Mamba and PyYAML/packaging available to the helper
@@ -30,7 +30,7 @@ generated environment files use uibcdf then conda-forge; current CI/docs and hel
 consumers enforce strict priority. scikit-learn is retained in development/tests/
 docs only. Setup/build are build-only. The unused `importable_env.yaml` is an
 explicitly inventoried historical MolSysMT resolved-package fixture, with its old
-channels; it is not current LinDelINT source/public qualification. New use needs
+channels; it is not current LinDelInt source/public qualification. New use needs
 owner review under `uibcdf/lindelint#9`.
 
 After reviewing metadata/tool changes:
